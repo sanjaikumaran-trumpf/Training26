@@ -8,34 +8,33 @@
 // ------------------------------------------------------------------------------------------------
 using static System.Console;
 
-// Test Queue initialization
-WriteLine ("Enqueued items: 10, 20, 30, 40");
+// Test queue initialization
+WriteLine ("Initializing Queue with: 10 20 30 40");
 TQueue<int> queue = new (10, 20, 30, 40);
-WriteLine ("Initial queue size: " + queue.Size);
-WriteLine ("Is empty: " + queue.IsEmpty);
-// Test Dequeue (FIFO)
+queue.Display ();
+// Test Dequeue
 WriteLine ("Dequeued: " + queue.Dequeue ());
 WriteLine ("Dequeued: " + queue.Dequeue ());
-WriteLine ("Queue size after dequeue: " + queue.Size);
-
+queue.Display ();
 // Test Enqueue and circular behavior
-WriteLine ("Enqueued: " + 50);
+WriteLine ("Enqueued: 50");
 queue.Enqueue (50);
-WriteLine ("Enqueued: " + 60);
+WriteLine ("Enqueued: 60");
 queue.Enqueue (60);
-WriteLine ("Queue size after enqueue: " + queue.Size);
-// Test resizing (capacity will grow from 4 to 8)
-WriteLine ("Enqueued: " + 70);
+queue.Display ();
+// Test resizing (capacity grows from 4 to 8)
+WriteLine ("Enqueued: 70");
 queue.Enqueue (70);
-WriteLine ("Enqueued: " + 80);
+WriteLine ("Enqueued: 80");
 queue.Enqueue (80);
-WriteLine ("Enqueued: " + 90);
+WriteLine ("Enqueued: 90");
 queue.Enqueue (90);
-WriteLine ("Queue size after resizing: " + queue.Size);
+queue.Display ();
 // Drain the queue
 WriteLine ("\nDequeuing all items:");
-while (!queue.IsEmpty) WriteLine (queue.Dequeue ());
-WriteLine ("Is empty after draining: " + queue.IsEmpty);
+while (!queue.IsEmpty)
+   WriteLine ("Dequeued: " + queue.Dequeue ());
+queue.Display ();
 // Test dequeue on an empty queue
 try {
    queue.Dequeue ();
@@ -43,7 +42,7 @@ try {
    WriteLine ("Exception: " + ex.Message);
 }
 
-#region class TQueue ------------------------------------------------------------------------------
+#region class TQueue
 class TQueue<T> {
    #region Constructor ----------------------------------------------
    public TQueue (params T[] data) {
@@ -70,26 +69,27 @@ class TQueue<T> {
       return item;
    }
 
-   /// <summary>Doubles the queue size</summary>
+   /// <summary>Displays queue elements in FIFO order</summary>
+   public void Display () {
+      Write ("\nDisplay Queue: ");
+      for (int i = 0; i < mCount; i++)
+         Write (mQueue[(mHead + i) % mQueue.Length] + " ");
+      WriteLine ("\n");
+   }
+
+   // Doubles the queue capacity and rearranges elements
    void Resize () {
       T[] newQueue = new T[mQueue.Length * 2];
-      for (int i = 0; i < mCount; i++) newQueue[i] = mQueue[(mHead + i) % mQueue.Length];
+      for (int i = 0; i < mCount; i++)
+         newQueue[i] = mQueue[(mHead + i) % mQueue.Length];
       mQueue = newQueue;
       mHead = 0;
       mTail = mCount;
    }
    #endregion
 
-   #region Properties -----------------------------------------------
    public bool IsEmpty => mCount == 0;
-   public int Size => mCount;
-   #endregion
-
-   #region Private data ---------------------------------------------
    T[] mQueue = new T[4];
-   int mHead;
-   int mTail;
-   int mCount;
-   #endregion
+   int mHead, mTail, mCount;
 }
 #endregion
