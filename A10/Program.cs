@@ -8,35 +8,59 @@
 // ------------------------------------------------------------------------------------------------
 using static EState;
 
-string filePath = @"C:\FOLDER\FILE.EXT\";
-try {
-   var (Drive, Folder, File, Extension) = ExtractFilePath (filePath);
-   Console.WriteLine ($"Drive: {Drive}, Folder Name: {Folder}, File Name: {File}, Extension: {Extension}");
-} catch (Exception ex) {
-   Console.WriteLine (ex);
-}
+var testCases = new string[] { @"D:\ETC\NEW\IP.IO",
+                               @"D:\\TEST.DLL",
+                               @"\D:FILES\TEST.DLL",
+                               @"D:FILES\TEST.DLL",
+                               @"D:FILES\TEST.DLL",
+                               @":FILES\TEST.DLL",
+                               @"D:\FILES\TEST.DLL.DXF",
+                               @"D\FILES\TEST.DLL",
+                               @"D:\TEST.DLL",
+                               @"D:\FILES\\TEST.DLL",
+                               @"D:\D:\FILES\TEST.DLL.",
+                               @"D:/FILES/TEST.DLL.",
+                               @"CD:\FILES\TEST.DLL",
+                               @"D:\FILES.DLL",
+                               @"C:\ETC\DOCUMENTS\WORDS" ,
+                               @"D:\FILES\TEST.DLL",
+                               @"D:\FILES\TEST.\DLL",
+                               @"C:\USERS\CLEMENT\SOLUTIONFILES\EVALUATOR\BIN\DEBUG\EVAL.DLL",
+                               @"C:\ETC\DOCUMENTS\WORDS\GUIDELINES.TXT" ,
+                               @"C:\USERS\CLEMENT\SOLUTIONFILES\EVALUATOR\BIN\DEBUG\EVAL.DLL",
+                               @"E:\USERS\CLEMENT\DESKTOP\PRACTICEDRAWINGS\CBLOCKPART.PDG"
+                             };
+foreach (var path in testCases)
+   try {
+      Console.WriteLine ($"Input: {path}");
+      var (drive, folders, file, extension) = FilePathParser (path);
+      Console.WriteLine ($"Drive: {drive}; Folder Name: {string.Join (", ", folders)}; File Name: {file}; Extension: {extension}\n");
+   } catch (Exception ex) {
+      Console.WriteLine (ex.Message + "\n");
+   }
 
-(char Drive, string Folder, string File, string Extension) ExtractFilePath (string filePath) {
+(char drive, string[] folders, string file, string extension) FilePathParser (string path) {
    EState state = A;
    Action action, none = () => { };
-   char driveLetter = '\0';
-   string folderName = "", fileName = "", extension = "", tempNameStore = "";
-   foreach (char ch in filePath + '~') {
+   char drive = '\0';
+   List<string> folders = [];
+   string file = "", extension = "", temp = "";
+   foreach (char ch in path + '~') {
       (state, action) = (state, ch) switch {
-         (A, >= 'A' and <= 'Z') => (B, () => { driveLetter = ch; }),
+         (A, >= 'A' and <= 'Z') => (B, () => { drive = ch; }),
          (B, ':') => (C, none),
          (C, '\\') => (D, none),
-         (D, >= 'A' and <= 'Z') => (D, () => { tempNameStore += ch; }),
-         (D, '\\') when tempNameStore.Length > 0 => (D, () => { folderName = tempNameStore; tempNameStore = ""; }),
-         (D, '.') => (E, () => { fileName = tempNameStore; tempNameStore = ""; }),
-         (E, >= 'A' and <= 'Z') => (E, () => { tempNameStore += ch; }),
-         (E, '~') => (F, () => { extension = tempNameStore; }),
+         (D, >= 'A' and <= 'Z') => (D, () => { temp += ch; }),
+         (D, '\\') when temp.Length > 0 => (D, () => { folders.Add (temp); temp = ""; }),
+         (D, '.') => (E, () => { file = temp; temp = ""; }),
+         (E, >= 'A' and <= 'Z') => (E, () => { temp += ch; }),
+         (E, '~') => (F, () => { extension = temp; }),
          _ => (Z, none)
       };
       if (state is Z) throw new Exception ("Invalid file path");
       action ();
    }
-   return (driveLetter, folderName, fileName, extension);
+   return (drive, folders.ToArray (), file, extension);
 }
 
 enum EState { A, B, C, D, E, F, Z };
