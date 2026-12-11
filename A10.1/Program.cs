@@ -7,22 +7,26 @@
 // Implement a double-ended queue, which can write and read elements from both sides
 // ------------------------------------------------------------------------------------------------
 
-Deque<int> deque = new (3);
-deque.InsertRear (10);
-deque.InsertRear (20);
-deque.InsertFront (5);
-deque.InsertFront (6);
-deque.Display ();
-deque.InsertRear (30);
-deque.Display ();
-Console.WriteLine ("Count: " + deque.Count);
-Console.WriteLine ("Capacity: " + deque.Capacity);
-Console.WriteLine ("Front: " + deque.DeleteFront ());
-Console.WriteLine ("Rear: " + deque.DeleteRear ());
-deque.Display ();
+class Program {
+   public static void Main (String[] args) {
+      Deque<int> deque = new (3);
+      deque.InsertRear (10);
+      deque.InsertRear (20);
+      deque.InsertFront (1);
+      deque.InsertFront (2);
+      deque.Display ();
+      deque.InsertRear (30);
+      deque.InsertFront (3);
+      deque.Display ();
+      Console.WriteLine ("Count: " + deque.Count);
+      Console.WriteLine ("Front: " + deque.DeleteFront ());
+      Console.WriteLine ("Rear: " + deque.DeleteRear ());
+      deque.Display ();
+   }
+}
 
-public class Deque<T> {
-   #region Constructor
+class Deque<T> {
+   #region Constructor ---------------------------------------------------
    public Deque (int capacity = 4) {
       if (capacity <= 0)
          throw new ArgumentException ("Capacity must be greater than zero.");
@@ -30,21 +34,7 @@ public class Deque<T> {
    }
    #endregion
 
-   #region Private Methods
-   /// <summary>Doubles the capacity when the deque becomes full.</summary>
-   private void Resize () {
-      int newCapacity = mArr.Length * 2;
-      T[] newArr = new T[newCapacity];
-      for (int i = 0; i < mSize; i++)
-         newArr[i] = mArr[(mFront + i) % mArr.Length];
-      mArr = newArr;
-      mFront = 0;
-      mRear = mSize - 1;
-   }
-   #endregion
-
-
-   #region Public Methods
+   #region Public Methods ------------------------------------------------
    /// <summary>Inserts an element at the front of the deque.</summary>
    public void InsertFront (T value) {
       if (mSize == mArr.Length) Resize ();
@@ -106,17 +96,28 @@ public class Deque<T> {
    }
    #endregion
 
+   #region Private Methods -----------------------------------------------
+   /// <summary>Doubles the capacity when the deque becomes full.</summary>
+   void Resize () {
+      int newCapacity = mArr.Length * 2;
+      T[] newArr = new T[newCapacity];
+      for (int i = 0; i < mSize; i++)
+         newArr[i] = mArr[(mFront + i) % mArr.Length];
+      mArr = newArr;
+      mFront = 0;
+      mRear = mSize - 1;
+   }
+   #endregion
 
-   #region Public Properties
+   #region Public Properties ---------------------------------------------
    public int Count => mSize;
-   public int Capacity => mArr.Length;
    public bool IsEmpty => mSize == 0;
    #endregion
 
-   #region Private Fields
-   private T[] mArr;
-   private int mFront = -1;
-   private int mRear = -1;
-   private int mSize = 0;
+   #region Private Fields ------------------------------------------------
+   T[] mArr;
+   int mFront = -1;
+   int mRear = -1;
+   int mSize = 0;
    #endregion
 }
