@@ -30,16 +30,16 @@ var testCases = new string[] { @"D:\ETC\NEW\IP.IO",
                                @"C:\USERS\CLEMENT\SOLUTIONFILES\EVALUATOR\BIN\DEBUG\EVAL.DLL",
                                @"E:\USERS\CLEMENT\DESKTOP\PRACTICEDRAWINGS\CBLOCKPART.PDG"
                              };
-foreach (var path in testCases)
-   try {
-      Console.WriteLine ($"Input: {path}");
-      var (drive, folders, file, extension) = FilePathParser (path);
-      Console.WriteLine ($"Drive: {drive}; Folder Name: {string.Join (", ", folders)}; File Name: {file}; Extension: {extension}\n");
-   } catch (Exception ex) {
-      Console.WriteLine (ex.Message + "\n");
-   }
+foreach (var path in testCases) {
+   Console.WriteLine ($"Input: {path}");
+   if (TryParse (path, out EFileInfo result))
+      Console.WriteLine (result + "\n");
+   else
+      Console.WriteLine ("Invalid file path.\n");
+}
 
-(char drive, string[] folders, string file, string extension) FilePathParser (string path) {
+bool TryParse (string path, out EFileInfo result) {
+   result = default;
    EState state = A;
    Action action, none = () => { };
    char drive = '\0';
@@ -47,20 +47,29 @@ foreach (var path in testCases)
    string file = "", extension = "", temp = "";
    foreach (char ch in path + '~') {
       (state, action) = (state, ch) switch {
-         (A, >= 'A' and <= 'Z') => (B, () => { drive = ch; }),
+         (A, >= 'A' and <= 'Z') => (B, () => drive = ch),
          (B, ':') => (C, none),
          (C, '\\') => (D, none),
-         (D, >= 'A' and <= 'Z') => (D, () => { temp += ch; }),
+         (D, >= 'A' and <= 'Z') => (D, () => temp += ch),
          (D, '\\') when temp.Length > 0 => (D, () => { folders.Add (temp); temp = ""; }),
          (D, '.') => (E, () => { file = temp; temp = ""; }),
-         (E, >= 'A' and <= 'Z') => (E, () => { temp += ch; }),
-         (E, '~') => (F, () => { extension = temp; }),
+         (E, >= 'A' and <= 'Z') => (E, () => temp += ch),
+         (E, '~') => (F, () => extension = temp),
          _ => (Z, none)
       };
-      if (state is Z) throw new Exception ("Invalid file path");
+      if (state is Z) return false;
       action ();
    }
-   return (drive, folders.ToArray (), file, extension);
+   result = new EFileInfo (drive, [.. folders], file, extension);
+   return true;
+}
+
+struct EFileInfo (char drive, string[] folders, string file, string extension) {
+   public override string ToString () => $"Drive: {drive}; Folder Name: {string.Join (", ", folders)}; File Name: {file}; Extension: {extension}";
+
+   private string GetDebuggerDisplay () {
+      return ToString ();
+   }
 }
 
 enum EState { A, B, C, D, E, F, Z };
