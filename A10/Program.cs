@@ -66,10 +66,6 @@ bool TryParse (string path, out EFileInfo result) {
 
 struct EFileInfo (char drive, string[] folders, string file, string extension) {
    public override string ToString () => $"Drive: {drive}; Folder Name: {string.Join (", ", folders)}; File Name: {file}; Extension: {extension}";
-
-   private string GetDebuggerDisplay () {
-      return ToString ();
-   }
 }
 
 enum EState { A, B, C, D, E, F, Z };
