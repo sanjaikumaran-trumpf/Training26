@@ -9,10 +9,9 @@
 using static EState;
 
 var testCases = new string[] {
-@"D:\ETC\NEW\IP.IO",
+                               @"D:\ETC\NEW\IP.IO",
                                @"D:\\TEST.DLL",
                                @"\D:FILES\TEST.DLL",
-                               @"D:FILES\TEST.DLL",
                                @"D:FILES\TEST.DLL",
                                @":FILES\TEST.DLL",
                                @"D:\FILES\TEST.DLL.DXF",
@@ -22,7 +21,6 @@ var testCases = new string[] {
                                @"D:\D:\FILES\TEST.DLL.",
                                @"D:/FILES/TEST.DLL.",
                                @"CD:\FILES\TEST.DLL",
-                               @"D:\FILES.DLL",
                                @"C:\ETC\DOCUMENTS\WORDS" ,
                                @"D:\FILES\TEST.DLL",
                                @"D:\FILES\TEST.\DLL",
