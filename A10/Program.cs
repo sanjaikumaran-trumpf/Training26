@@ -8,7 +8,8 @@
 // ------------------------------------------------------------------------------------------------
 using static EState;
 
-var testCases = new string[] { @"D:\ETC\NEW\IP.IO",
+var testCases = new string[] {
+@"D:\ETC\NEW\IP.IO",
                                @"D:\\TEST.DLL",
                                @"\D:FILES\TEST.DLL",
                                @"D:FILES\TEST.DLL",
@@ -25,6 +26,9 @@ var testCases = new string[] { @"D:\ETC\NEW\IP.IO",
                                @"C:\ETC\DOCUMENTS\WORDS" ,
                                @"D:\FILES\TEST.DLL",
                                @"D:\FILES\TEST.\DLL",
+                               @"D:\FILES\TEST.",
+                               @"D:\FILES\.DLL",
+                               @"D:\.DLL",
                                @"C:\USERS\CLEMENT\SOLUTIONFILES\EVALUATOR\BIN\DEBUG\EVAL.DLL",
                                @"C:\ETC\DOCUMENTS\WORDS\GUIDELINES.TXT" ,
                                @"C:\USERS\CLEMENT\SOLUTIONFILES\EVALUATOR\BIN\DEBUG\EVAL.DLL",
@@ -33,13 +37,10 @@ var testCases = new string[] { @"D:\ETC\NEW\IP.IO",
 
 foreach (var path in testCases) {
    Console.WriteLine ($"Input: {path}");
-   if (TryParse (path, out EFileInfo result)) {
-      Console.ForegroundColor = ConsoleColor.DarkGray;
-      Console.WriteLine (result);
-   } else {
-      Console.ForegroundColor = ConsoleColor.Red;
-      Console.WriteLine ("Invalid file path.\n");
-   }
+   var (result, clr) = ("Invalid file path\n", ConsoleColor.Red);
+   if (TryParse (path, out EFileInfo info)) (result, clr) = ($"{info}", ConsoleColor.DarkGray);
+   Console.ForegroundColor = clr;
+   Console.WriteLine (result);
    Console.ResetColor ();
 }
 
@@ -57,9 +58,9 @@ bool TryParse (string path, out EFileInfo result) {
          (C, '\\') => (D, none),
          (D, >= 'A' and <= 'Z') => (D, () => temp += ch),
          (D, '\\') when temp.Length > 0 => (D, () => { folders.Add (temp); temp = ""; }),
-         (D, '.') => (E, () => { file = temp; temp = ""; }),
+         (D, '.') when temp.Length > 0 => (E, () => { file = temp; temp = ""; }),
          (E, >= 'A' and <= 'Z') => (E, () => temp += ch),
-         (E, '~') => (F, () => extension = temp),
+         (E, '~') when temp.Length > 0 => (F, () => extension = temp),
          _ => (Z, none)
       };
       if (state is Z) return false;
