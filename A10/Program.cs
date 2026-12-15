@@ -30,12 +30,17 @@ var testCases = new string[] { @"D:\ETC\NEW\IP.IO",
                                @"C:\USERS\CLEMENT\SOLUTIONFILES\EVALUATOR\BIN\DEBUG\EVAL.DLL",
                                @"E:\USERS\CLEMENT\DESKTOP\PRACTICEDRAWINGS\CBLOCKPART.PDG"
                              };
+
 foreach (var path in testCases) {
    Console.WriteLine ($"Input: {path}");
-   if (TryParse (path, out EFileInfo result))
-      Console.WriteLine (result + "\n");
-   else
+   if (TryParse (path, out EFileInfo result)) {
+      Console.ForegroundColor = ConsoleColor.DarkGray;
+      Console.WriteLine (result);
+   } else {
+      Console.ForegroundColor = ConsoleColor.Red;
       Console.WriteLine ("Invalid file path.\n");
+   }
+   Console.ResetColor ();
 }
 
 bool TryParse (string path, out EFileInfo result) {
@@ -64,8 +69,8 @@ bool TryParse (string path, out EFileInfo result) {
    return true;
 }
 
-struct EFileInfo (char drive, string[] folders, string file, string extension) {
-   public override string ToString () => $"Drive: {drive}; Folder Name: {string.Join (", ", folders)}; File Name: {file}; Extension: {extension}";
+struct EFileInfo (char Drive, string[] Folders, string File, string Extension) {
+   public override string ToString () => $"Drive: {Drive}\nRoot Folder: {string.Join (", ", Folders)}\nFile: {File}\nExtension: {Extension}\n";
 }
 
 enum EState { A, B, C, D, E, F, Z };
