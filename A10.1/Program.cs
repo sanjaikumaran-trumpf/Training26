@@ -9,7 +9,7 @@
 
 class Program {
    public static void Main () {
-      Deque<int> deque = new ();
+      DoubleEndedQueue<int> deque = new ();
       deque.InsertRear (10);
       deque.InsertRear (20);
       deque.InsertFront (1);
