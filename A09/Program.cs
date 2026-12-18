@@ -42,7 +42,7 @@ try {
    WriteLine ("Exception: " + ex.Message);
 }
 
-#region class TQueue
+#region class TQueue ------------------------------------------------------------------------------
 class TQueue<T> {
    #region Constructor ----------------------------------------------
    public TQueue (params T[] data) {
@@ -76,7 +76,9 @@ class TQueue<T> {
          Write (mQueue[(mHead + i) % mQueue.Length] + " ");
       WriteLine ("\n");
    }
+   #endregion
 
+   #region Implementation -------------------------------------------
    // Doubles the queue capacity and rearranges elements
    void Resize () {
       T[] newQueue = new T[mQueue.Length * 2];
@@ -88,8 +90,13 @@ class TQueue<T> {
    }
    #endregion
 
+   #region Properties -----------------------------------------------
    public bool IsEmpty => mCount == 0;
+   #endregion
+
+   #region Private Data ---------------------------------------------
    T[] mQueue = new T[4];
    int mHead, mTail, mCount;
+   #endregion
 }
 #endregion
