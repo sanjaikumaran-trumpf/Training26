@@ -16,17 +16,19 @@ queue.Display ();
 WriteLine ("Dequeued: " + queue.Dequeue ());
 WriteLine ("Dequeued: " + queue.Dequeue ());
 queue.Display ();
-// Test Enqueue and circular behavior
 WriteLine ("Enqueued: 50");
 queue.Enqueue (50);
 WriteLine ("Enqueued: 60");
 queue.Enqueue (60);
 queue.Display ();
-// Test resizing (capacity grows from 4 to 8)
+WriteLine ("Dequeued: " + queue.Dequeue ());
+WriteLine ("Dequeued: " + queue.Dequeue ());
+queue.Display ();
 WriteLine ("Enqueued: 70");
 queue.Enqueue (70);
 WriteLine ("Enqueued: 80");
 queue.Enqueue (80);
+queue.Display ();
 WriteLine ("Enqueued: 90");
 queue.Enqueue (90);
 queue.Display ();
@@ -50,6 +52,10 @@ class TQueue<T> {
    }
    #endregion
 
+   #region Properties -----------------------------------------------
+   public bool IsEmpty => mCount == 0;
+   #endregion
+
    #region Methods --------------------------------------------------
    /// <summary>Adds an item to the queue and doubles the queue if full</summary>
    public void Enqueue (T a) {
@@ -71,7 +77,11 @@ class TQueue<T> {
 
    /// <summary>Displays queue elements in FIFO order</summary>
    public void Display () {
-      Write ("\nDisplay Queue: ");
+      Write ("\nPhysical Array: ");
+      for (int i = 0; i < mQueue.Length; i++)
+         if (!EqualityComparer<T>.Default.Equals (mQueue[i], default!))
+            Write (mQueue[i] + " ");
+      Write ("\nLogical Queue: ");
       for (int i = 0; i < mCount; i++)
          Write (mQueue[(mHead + i) % mQueue.Length] + " ");
       WriteLine ("\n");
@@ -88,10 +98,6 @@ class TQueue<T> {
       mHead = 0;
       mTail = mCount;
    }
-   #endregion
-
-   #region Properties -----------------------------------------------
-   public bool IsEmpty => mCount == 0;
    #endregion
 
    #region Private Data ---------------------------------------------
