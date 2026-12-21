@@ -10,23 +10,25 @@
 class Program {
    public static void Main () {
       DoubleEndedQueue<int> deque = new ();
-      deque.InsertRear (10);
-      deque.InsertRear (20);
-      deque.InsertFront (1);
-      deque.InsertFront (2);
-      deque.InsertRear (30);
-      deque.InsertFront (3);
-      Console.WriteLine ("Count: " + deque.Count); // Expected: 6
-      Console.WriteLine ("Delete Front: " + deque.DeleteFront ()); // Expected: 3
-      Console.WriteLine ("Delete Rear: " + deque.DeleteRear ());   // Expected: 30
-      Console.WriteLine ("Count: " + deque.Count); // Expected: 4
-      Console.WriteLine ("Delete Front: " + deque.DeleteFront ()); // Expected: 2
-      Console.WriteLine ("Delete Rear: " + deque.DeleteRear ());  // Expected: 20
-      Console.WriteLine ("Count: " + deque.Count); // Expected: 2
-      Console.WriteLine ("Delete Front: " + deque.DeleteFront ()); // Expected: 1
-      Console.WriteLine ("Count: " + deque.Count); // Expected: 1
-      Console.WriteLine ("Delete Rear: " + deque.DeleteRear ()); // Expected: 10
-      Console.WriteLine ("Count: " + deque.Count); // Expected: 0
-      Console.WriteLine ("Delete Rear: " + deque.DeleteRear ()); // Expected: Error
+      deque.EnqueueRear (10);
+      deque.EnqueueRear (20);
+      deque.EnqueueFront (1);
+      deque.EnqueueFront (2);
+      deque.EnqueueRear (30);
+      deque.EnqueueFront (3);
+      Print ("Count: " + deque.Count); // Expected: 6
+      Print ("Delete Front: " + deque.DequeueFront ()); // Expected: 3
+      Print ("Delete Rear: " + deque.DequeueRear ());   // Expected: 30
+      Print ("Count: " + deque.Count); // Expected: 4
+      Print ("Delete Front: " + deque.DequeueFront ()); // Expected: 2
+      Print ("Delete Rear: " + deque.DequeueRear ());  // Expected: 20
+      Print ("Count: " + deque.Count); // Expected: 2
+      Print ("Delete Front: " + deque.DequeueFront ()); // Expected: 1
+      Print ("Count: " + deque.Count); // Expected: 1
+      Print ("Delete Rear: " + deque.DequeueRear ()); // Expected: 10
+      Print ("Count: " + deque.Count); // Expected: 0
+      Print ("Delete Rear: " + deque.DequeueRear ()); // Expected: Queue is empty
    }
+
+   static void Print (string msg) => Console.WriteLine (msg);
 }

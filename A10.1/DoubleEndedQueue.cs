@@ -7,7 +7,7 @@
 // Implement a double-ended queue, which can write and read elements from both sides
 // ------------------------------------------------------------------------------------------------
 
-#region Class -------------------------------------------------------------------------------------
+#region Class DoubleEndedQueue --------------------------------------------------------------------
 class DoubleEndedQueue<T> {
    #region Constructor ----------------------------------------------
    public DoubleEndedQueue () {
@@ -19,48 +19,44 @@ class DoubleEndedQueue<T> {
    #endregion
 
    #region Methods --------------------------------------------------
-   /// <summary>Deletes and returns the front element</summary>
-   public T DeleteFront () => Delete (EDirection.Front);
+   /// <summary>Removes and returns the front element or an message if the queue is empty</summary>
+   public object DequeueFront () => Dequeue (EDirection.Front);
 
-   /// <summary>Deletes and returns the rear element</summary>
-   public T DeleteRear () => Delete (EDirection.Rear);
+   /// <summary>Removes and returns the rear element or an message if the queue is empty</summary>
+   public object DequeueRear () => Dequeue (EDirection.Rear);
 
-   /// <summary>Inserts an element at the front of the deque</summary>
-   public void InsertFront (T value) => Insert (value, EDirection.Front);
+   /// <summary>Inserts an element at the front of the queue</summary>
+   public void EnqueueFront (T value) => Enqueue (value, EDirection.Front);
 
-   /// <summary>Inserts an element at the rear of the deque</summary>
-   public void InsertRear (T value) => Insert (value, EDirection.Rear);
+   /// <summary>Inserts the element at the rear of the queue</summary>
+   public void EnqueueRear (T value) => Enqueue (value, EDirection.Rear);
    #endregion
 
    #region Implementation -------------------------------------------
-   // Deletes and returns an element from the specified end
-   T Delete (EDirection direction) {
-      Error ();
-      int index = direction == EDirection.Front ? mFront : mRear;
-      T value = mData[index];
+   // Removes and returns an element from the specified end, or an error message if the queue is empty
+   object Dequeue (EDirection dir) {
+      if (IsEmpty) return "Queue is empty.";
+      var isFront = dir == EDirection.Front;
+      T value = mData[isFront ? mFront : mRear];
       if (mSize == 1) mFront = mRear = -1;
-      else if (direction == EDirection.Front) mFront = (mFront + 1) % mData.Length;
+      else if (isFront) mFront = (mFront + 1) % mData.Length;
       else mRear = (mRear - 1 + mData.Length) % mData.Length;
       mSize--;
-      return value;
+      return value!;
    }
 
-   // Throws error if the queue is empty
-   void Error () {
-      if (IsEmpty) throw new InvalidOperationException ("Queue is empty.");
-   }
-
-   // Inserts an element at the specified end of the deque
-   void Insert (T value, EDirection direction) {
+   // Inserts an element at the specified end of the queue
+   void Enqueue (T value, EDirection dir) {
       Resize ();
+      var isFront = dir == EDirection.Front;
       if (IsEmpty) mFront = mRear = 0;
-      else if (direction == EDirection.Front) mFront = (mFront - 1 + mData.Length) % mData.Length;
+      else if (isFront) mFront = (mFront - 1 + mData.Length) % mData.Length;
       else mRear = (mRear + 1) % mData.Length;
-      mData[direction == EDirection.Front ? mFront : mRear] = value;
+      mData[isFront ? mFront : mRear] = value;
       mSize++;
    }
 
-   // Doubles the capacity when the deque becomes full
+   // Doubles the capacity when the data is full
    void Resize () {
       if (mSize < mData.Length) return;
       int newCapacity = mData.Length * 2;
@@ -74,10 +70,10 @@ class DoubleEndedQueue<T> {
    #endregion
 
    #region Properties -----------------------------------------------
-   /// <summary>Gets the total number of elements in the queue</summary>
+   /// <summary>Returns the total number of elements in the queue</summary>
    public int Count => mSize;
 
-   /// <summary>Gets a value indicating whether the queue is empty</summary>
+   /// <summary>Returns true if the queue is empty</summary>
    public bool IsEmpty => mSize == 0;
    #endregion
 
