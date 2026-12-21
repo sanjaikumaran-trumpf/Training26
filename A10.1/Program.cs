@@ -10,25 +10,40 @@
 class Program {
    public static void Main () {
       DoubleEndedQueue<int> deque = new ();
+      Print ("Enqueue Rear: 10, 20");
       deque.EnqueueRear (10);
       deque.EnqueueRear (20);
+      PrintQueue (deque);
+      Print ("Enqueue Front: 1, 2");
       deque.EnqueueFront (1);
       deque.EnqueueFront (2);
+      PrintQueue (deque);
+      Print ("Enqueue Rear: 30");
       deque.EnqueueRear (30);
+      Print ("Enqueue Front: 3");
       deque.EnqueueFront (3);
+      PrintQueue (deque);
       Print ("Count: " + deque.Count); // Expected: 6
-      Print ("Delete Front: " + deque.DequeueFront ()); // Expected: 3
-      Print ("Delete Rear: " + deque.DequeueRear ());   // Expected: 30
+      Print ("Dequeue Front: " + deque.DequeueFront ()); // Expected: 3
+      Print ("Dequeue Rear: " + deque.DequeueRear ());   // Expected: 30
+      PrintQueue (deque);
       Print ("Count: " + deque.Count); // Expected: 4
-      Print ("Delete Front: " + deque.DequeueFront ()); // Expected: 2
-      Print ("Delete Rear: " + deque.DequeueRear ());  // Expected: 20
+      Print ("Dequeue Front: " + deque.DequeueFront ()); // Expected: 2
+      Print ("Dequeue Rear: " + deque.DequeueRear ());  // Expected: 20
+      PrintQueue (deque);
       Print ("Count: " + deque.Count); // Expected: 2
-      Print ("Delete Front: " + deque.DequeueFront ()); // Expected: 1
+      Print ("Dequeue Front: " + deque.DequeueFront ()); // Expected: 1
       Print ("Count: " + deque.Count); // Expected: 1
-      Print ("Delete Rear: " + deque.DequeueRear ()); // Expected: 10
+      Print ("Dequeue Rear: " + deque.DequeueRear ()); // Expected: 10
+      PrintQueue (deque);
       Print ("Count: " + deque.Count); // Expected: 0
-      Print ("Delete Rear: " + deque.DequeueRear ()); // Expected: Queue is empty
    }
 
    static void Print (string msg) => Console.WriteLine (msg);
+
+   static void PrintQueue<T> (DoubleEndedQueue<T> queue) {
+      Console.WriteLine ("\nQueue:");
+      foreach (var item in queue) Console.Write (item + " ");
+      Console.WriteLine ('\n');
+   }
 }

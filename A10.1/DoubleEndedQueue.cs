@@ -8,7 +8,9 @@
 // ------------------------------------------------------------------------------------------------
 
 #region Class DoubleEndedQueue --------------------------------------------------------------------
-class DoubleEndedQueue<T> {
+using System.Collections;
+
+class DoubleEndedQueue<T> : IEnumerable<T> {
    #region Constructor ----------------------------------------------
    public DoubleEndedQueue () {
       mData = new T[4];
@@ -20,24 +22,27 @@ class DoubleEndedQueue<T> {
 
    #region Methods --------------------------------------------------
    /// <summary>Removes and returns the front element or an message if the queue is empty</summary>
-   public object DequeueFront () => Dequeue (EDirection.Front);
+   public T DequeueFront () => Dequeue (EDirection.Front);
 
    /// <summary>Removes and returns the rear element or an message if the queue is empty</summary>
-   public object DequeueRear () => Dequeue (EDirection.Rear);
+   public T DequeueRear () => Dequeue (EDirection.Rear);
 
    /// <summary>Inserts an element at the front of the queue</summary>
    public void EnqueueFront (T value) => Enqueue (value, EDirection.Front);
 
    /// <summary>Inserts the element at the rear of the queue</summary>
    public void EnqueueRear (T value) => Enqueue (value, EDirection.Rear);
+
+   /// <summary>Returns an enumerator that iterate through the queue data array</summary>
+   public IEnumerator<T> GetEnumerator () => ((IEnumerable<T>)mData).GetEnumerator ();
    #endregion
 
    #region Implementation -------------------------------------------
    // Removes and returns an element from the specified end, or an error message if the queue is empty
-   object Dequeue (EDirection dir) {
-      if (IsEmpty) return "Queue is empty.";
+   T Dequeue (EDirection dir) {
       var isFront = dir == EDirection.Front;
       T value = mData[isFront ? mFront : mRear];
+      mData[isFront ? mFront : mRear] = default!;
       if (mSize == 1) mFront = mRear = -1;
       else if (isFront) mFront = (mFront + 1) % mData.Length;
       else mRear = (mRear - 1 + mData.Length) % mData.Length;
@@ -67,6 +72,9 @@ class DoubleEndedQueue<T> {
       mFront = 0;
       mRear = mSize - 1;
    }
+
+   // Makes the queue data array enumerable
+   IEnumerator IEnumerable.GetEnumerator () => GetEnumerator ();
    #endregion
 
    #region Properties -----------------------------------------------
