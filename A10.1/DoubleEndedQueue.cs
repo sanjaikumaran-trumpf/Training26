@@ -33,7 +33,7 @@ class DoubleEndedQueue<T> : IEnumerable<T> {
    /// <summary>Inserts the element at the rear of the queue</summary>
    public void EnqueueRear (T value) => Enqueue (value, EDirection.Rear);
 
-   /// <summary>Returns an enumerator that iterate through the queue data array</summary>
+   /// <summary>Returns an enumerator that iterates through the queue elements</summary>
    public IEnumerator<T> GetEnumerator () => ((IEnumerable<T>)mData).GetEnumerator ();
    #endregion
 
@@ -73,7 +73,7 @@ class DoubleEndedQueue<T> : IEnumerable<T> {
       mRear = mSize - 1;
    }
 
-   // Makes the queue data array enumerable
+   // Implements non-generic IEnumerable enumeration
    IEnumerator IEnumerable.GetEnumerator () => GetEnumerator ();
    #endregion
 
