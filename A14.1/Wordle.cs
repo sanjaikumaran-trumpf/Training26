@@ -18,7 +18,7 @@ class Wordle {
    #endregion
 
    #region Implementation -------------------------------------------
-   // Add valid alphabetical characters to the current guess
+   /// <summary>Add valid alphabetical characters to the current guess</summary>
    public void AddCharacter (char inputChar) {
       inputChar = char.ToUpperInvariant (inputChar);
       if (inputChar is < 'A' or > 'Z' || currentRow >= totalChances || currentCol >= wordSize)
@@ -33,7 +33,7 @@ class Wordle {
       File.WriteAllLines ("./test.txt", lines, Encoding.UTF8);
    }
 
-   // Handle backspace to remove the last entered character
+   /// <summary>Handle backspace to remove the last entered character</summary>summary>
    public void HandleBackspace (int times = 1) {
       while (times-- > 0 && currentCol > 0) {
          string[] lines = File.ReadAllLines ("./test.txt");
@@ -47,10 +47,10 @@ class Wordle {
       }
    }
 
-   // Checks whether the given string exists in the available word list
+   /// <summary>Checks whether the given string exists in the available word list</summary>
    public bool IsWord (string givenWord) => givenWord.Length == wordSize && wordList.Contains (givenWord);
 
-   // Draws the Wordle board with empty cell placeholders and displays the alphabet keyboard below it
+   /// <summary>Draws the Wordle board with empty cell placeholders and displays the alphabet keyboard below it</summary>
    public void PrintBoard () {
       using StreamWriter writer = new ("./test.txt", false, Encoding.UTF8);
       for (int row = 0; row < totalChances; row++) {
@@ -68,7 +68,7 @@ class Wordle {
       }
    }
 
-   // Prints the specified message at the designated row
+   /// <summary>Prints the specified message at the designated row</summary>
    public void PrintMsg (string msg) {
       string[] lines = File.ReadAllLines ("./test.txt");
       if (lines.Length <= totalChances + 5)
@@ -77,7 +77,7 @@ class Wordle {
       File.WriteAllLines ("./test.txt", lines, Encoding.UTF8);
    }
 
-   // Submit and evaluate the guess when Enter is pressed
+   /// <summary>Submit and evaluate the guess when Enter is pressed</summary>
    public bool SubmitGuess () {
       string[] lines = File.ReadAllLines ("./test.txt");
       char[] currentLine = lines[currentRow].ToCharArray ();
